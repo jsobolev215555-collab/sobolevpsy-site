@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://easobolevpsy.ru/sitemap.xml
+Sitemap: https://sobolevpsy.ru/sitemap.xml

@@ -25,20 +25,18 @@ assets/
 Исключение — `404.html`: там пути абсолютные, чтобы страница ошибки корректно
 открывалась с любого адреса сайта.
 
-## Что заменить после покупки домена
+## Домен
 
-Сейчас в файлах стоит домен-заглушка `easobolevpsy.ru`. Замените его на купленный —
-в `index.html` и в двух служебных файлах. Найти все места:
+В файлах прописан `sobolevpsy.ru`. Проверено по реестру `.ru` 12.12.2026 — домен свободен.
+Если возьмёте другое имя, замените его и проверьте, что не осталось старого:
 
 ```bash
-grep -rn "easobolevpsy.ru" .
+grep -rn "sobolevpsy.ru" .
 ```
 
-В `index.html` это: `<link rel="canonical">`, четыре `og:*` (url, image), шесть `@id`/`url`
-внутри JSON-LD. В `robots.txt` и `sitemap.xml` — по одной строке.
-
-Если купите `.ru` — не забудьте, что `https://` должен работать: оба хостинга ниже
-выпускают сертификат Let's Encrypt автоматически.
+Места, где домен встречается: `<link rel="canonical">`, `og:url`, `og:image`, шесть
+`@id`/`url`/`image` внутри JSON-LD в `index.html`, по одной строке в `robots.txt`
+и `sitemap.xml`.
 
 ## Как опубликовать
 
@@ -48,19 +46,17 @@ grep -rn "easobolevpsy.ru" .
 ### GitHub Pages через GitHub Desktop (основной способ)
 
 1. Откройте GitHub Desktop → **File → Add Local Repository** → выберите папку
-   `easobolevpsy-site` → Add.
-2. Нажмите **Publish repository**. Имя оставьте `easobolevpsy-site`,
+   `sobolevpsy-site` → Add.
+2. Нажмите **Publish repository**. Имя репозитория — `jsobolev215555-collab.github.io`
+   (тогда сайт откроется в корне, а не в подпапке),
    **снимите галочку «Keep this code private»** — GitHub Pages на бесплатном плане
    работает только в публичных репозиториях. → Publish.
 3. Откройте репозиторий на github.com → **Settings → Pages**.
    Source: **Deploy from a branch**, Branch: **main**, папка **/ (root)** → Save.
 4. Через одну-две минуты сайт будет доступен по адресу
-   `https://ВАШ-ЛОГИН.github.io/easobolevpsy-site/`
-   (для аккаунта `jsobolev215555-collab` — `https://jsobolev215555-collab.github.io/easobolevpsy-site/`).
-   Проверьте, что стили и фото на месте: страница собрана на относительных путях,
-   поэтому в подпапке тоже работает.
+   `https://jsobolev215555-collab.github.io/`. Проверьте, что стили и фото на месте.
 5. **Свой домен:** на той же странице Settings → Pages → **Custom domain** → впишите
-   домен → Save. GitHub сам создаст в репозитории файл `CNAME`.
+   `sobolevpsy.ru` → Save. GitHub сам создаст в репозитории файл `CNAME`.
    В GitHub Desktop нажмите **Fetch origin → Pull**, чтобы файл появился локально.
    Дождитесь проверки DNS и включите **Enforce HTTPS**.
 6. **DNS у регистратора домена:**
@@ -83,7 +79,7 @@ grep -rn "easobolevpsy.ru" .
 ### Netlify (альтернатива, без Git)
 
 1. Регистрация на netlify.com → app.netlify.com/drop.
-2. Перетащить **папку** `easobolevpsy-site` целиком в окно браузера.
+2. Перетащить **папку** `sobolevpsy-site` целиком в окно браузера.
 3. Site settings → Domain management → Add a domain → купленный домен.
 4. У регистратора: A-запись на `75.2.60.5` (Netlify покажет актуальный IP)
    и CNAME `www` → `ваш-сайт.netlify.app`.
