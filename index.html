@@ -685,8 +685,12 @@
             <a class="btn btn--outline-light" href="https://wa.me/79959022679" data-goal="whatsapp" target="_blank" rel="noopener">
               Написать в WhatsApp
             </a>
+            <a class="btn btn--outline-light" href="https://max.ru/" target="_blank" rel="noopener">
+              Написать в MAX
+            </a>
             <p class="cta__phone">
-              или позвоните: <a href="tel:+79959022679" data-goal="phone">+7 995 902-26-79</a>
+              В MAX найдите меня по номеру
+              <button type="button" class="copy-phone" data-copy="+7 995 902-26-79">+7 995 902-26-79</button>
             </p>
           </div>
         </div>
@@ -701,7 +705,8 @@
         <span class="footer__links">
           <a href="https://t.me/ea_sobolev" data-goal="telegram" target="_blank" rel="noopener">Telegram</a>
           <a href="https://wa.me/79959022679" data-goal="whatsapp" target="_blank" rel="noopener">WhatsApp</a>
-          <a href="tel:+79959022679" data-goal="phone">+7 995 902-26-79</a>
+          <a href="https://max.ru/" target="_blank" rel="noopener">MAX</a>
+          <span>+7 995 902-26-79</span>
         </span>
       </div>
       <p class="footer__disclaimer">
@@ -725,6 +730,29 @@
   </script>
   <noscript><div><img src="https://mc.yandex.ru/watch/115059656" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
   <!-- /Yandex.Metrika counter -->
+
+  <!-- Копирование номера телефона в один клик -->
+  <script>
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-copy]');
+      if (!b) return;
+      var text = b.getAttribute('data-copy');
+      var original = b.textContent;
+      var done = function () {
+        b.textContent = 'скопировано';
+        b.classList.add('is-copied');
+        setTimeout(function () { b.textContent = original; b.classList.remove('is-copied'); }, 1800);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(function () {});
+      } else {
+        var ta = document.createElement('textarea');
+        ta.value = text; document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); done(); } catch (err) {}
+        document.body.removeChild(ta);
+      }
+    });
+  </script>
 
   <!-- Цели: клики по Telegram, WhatsApp и телефону -->
   <script>
