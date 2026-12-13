@@ -839,39 +839,10 @@ ul {
   justify-items: stretch;
 }
 
-.cta__phone {
-  margin-top: 6px;
-  font-size: 0.92rem;
-  color: rgba(255, 255, 255, 0.72);
-  text-align: center;
-}
 
-.cta__phone a {
-  color: #fff;
-  font-weight: 600;
-  white-space: nowrap;
-}
 
-.copy-phone {
-  background: none;
-  border: 0;
-  padding: 0;
-  font: inherit;
-  font-weight: 600;
-  color: #fff;
-  cursor: pointer;
-  white-space: nowrap;
-  border-bottom: 1px dashed rgba(255, 255, 255, 0.5);
-}
 
-.copy-phone:hover {
-  border-bottom-color: #fff;
-}
 
-.copy-phone.is-copied {
-  color: #b8e0c8;
-  border-bottom-color: transparent;
-}
 
 /* --- Footer --------------------------------------------------------------- */
 
@@ -954,9 +925,6 @@ ul {
     justify-items: start;
   }
 
-  .cta__phone {
-    text-align: left;
-  }
 }
 
 @media (max-width: 560px) {
