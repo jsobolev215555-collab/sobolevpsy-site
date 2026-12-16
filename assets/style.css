@@ -343,6 +343,17 @@ ul {
   margin-top: 30px;
 }
 
+.hero__note {
+  margin: 12px 0 0;
+  font-size: 0.82rem;
+  color: var(--ink-3);
+  max-width: 46ch;
+}
+
+.hero__note a {
+  color: var(--ink-2);
+}
+
 .hero__facts {
   display: flex;
   flex-wrap: wrap;
@@ -845,6 +856,41 @@ ul {
   display: grid;
   gap: 12px;
   justify-items: stretch;
+}
+
+.consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.83rem;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.8);
+  cursor: pointer;
+  margin-bottom: 4px;
+}
+
+.consent a {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.consent__input {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin: 2px 0 0;
+  accent-color: #fff;
+  cursor: pointer;
+}
+
+.consent.is-attention span {
+  color: #ffd9c2;
+}
+
+.btn.is-locked {
+  opacity: 0.55;
+  cursor: not-allowed;
 }
 
 

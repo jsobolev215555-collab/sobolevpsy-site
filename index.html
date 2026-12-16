@@ -279,6 +279,9 @@
               Написать в WhatsApp
             </a>
           </div>
+          <p class="hero__note">
+            Нажимая кнопку, вы соглашаетесь с <a href="/privacy/">политикой обработки данных</a>.
+          </p>
           <ul class="hero__facts">
             <li>Дети 4–12 лет</li>
             <li>Индивидуальные занятия</li>
@@ -758,14 +761,18 @@
             </p>
           </div>
           <div class="cta__actions">
-            <a class="btn btn--light" href="https://t.me/ea_sobolev" data-goal="telegram" target="_blank" rel="noopener">
+            <label class="consent">
+              <input type="checkbox" id="consent-pd" class="consent__input">
+              <span>Согласен на обработку <a href="/privacy/">персональных данных</a></span>
+            </label>
+            <a class="btn btn--light" href="https://t.me/ea_sobolev" data-goal="telegram" data-consent-required target="_blank" rel="noopener">
               Написать в Telegram
               <svg class="btn__arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a>
-            <a class="btn btn--outline-light" href="https://wa.me/79959022679" data-goal="whatsapp" target="_blank" rel="noopener">
+            <a class="btn btn--outline-light" href="https://wa.me/79959022679" data-goal="whatsapp" data-consent-required target="_blank" rel="noopener">
               Написать в WhatsApp
             </a>
-            <a class="btn btn--outline-light" href="https://max.ru/u/f9LHodD0cOLaAm1CvjGYlCRAhV-q9hEBfSm2gYb1JszI63yRHLYrUZWJFLg" data-goal="max" target="_blank" rel="noopener">
+            <a class="btn btn--outline-light" href="https://max.ru/u/f9LHodD0cOLaAm1CvjGYlCRAhV-q9hEBfSm2gYb1JszI63yRHLYrUZWJFLg" data-goal="max" data-consent-required target="_blank" rel="noopener">
               Написать в MAX
             </a>
           </div>
@@ -781,6 +788,40 @@
       </div>
     </div>
   </footer>
+
+  <!-- Согласие на обработку персональных данных перед отправкой -->
+  <script>
+    (function () {
+      var box = document.getElementById('consent-pd');
+      if (!box) return;
+      var targets = document.querySelectorAll('[data-consent-required]');
+      var wrap = box.closest('.consent');
+
+      function sync() {
+        for (var i = 0; i < targets.length; i++) {
+          targets[i].classList.toggle('is-locked', !box.checked);
+          targets[i].setAttribute('aria-disabled', box.checked ? 'false' : 'true');
+        }
+      }
+
+      for (var i = 0; i < targets.length; i++) {
+        targets[i].addEventListener('click', function (e) {
+          if (box.checked) return;
+          e.preventDefault();
+          box.focus();
+          if (wrap) {
+            wrap.classList.add('is-attention');
+            setTimeout(function () { wrap.classList.remove('is-attention'); }, 1400);
+          }
+        });
+      }
+
+      box.addEventListener('change', sync);
+      sync();
+    })();
+  </script>
+
+  <!-- Копирование номера телефона в один клик -->
 
   <!-- Yandex.Metrika counter -->
   <script type="text/javascript">
