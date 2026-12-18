@@ -249,7 +249,7 @@
         <a href="#principles">Принципы</a>
         <a href="#education">Образование</a>
         <a href="#prices">Стоимость</a>
-        <a href="#places">Где проходят встречи</a>
+        <a href="#places">Где встречи</a>
         <a href="#faq">Вопросы</a>
         <a href="https://t.me/psybrainroom" target="_blank" rel="noopener">Канал</a>
       </nav>
@@ -794,6 +794,39 @@
   </footer>
 
   <!-- Согласие на обработку персональных данных перед отправкой -->
+  <!-- Согласие на аналитику: счётчик не грузится до решения -->
+  <div class="consent-bar" id="analytics-bar" hidden>
+    <div class="consent-bar__inner">
+      <p class="consent-bar__text">
+        Аналитика показывает, какие разделы читают. Без вашего согласия счётчик не загружается.
+        Подробнее — в <a href="/privacy/">политике конфиденциальности</a>.
+      </p>
+      <div class="consent-bar__actions">
+        <button type="button" class="btn btn--primary" id="analytics-yes">Принять</button>
+        <button type="button" class="btn btn--ghost" id="analytics-no">Только необходимое</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var bar = document.getElementById('analytics-bar');
+      var yes = document.getElementById('analytics-yes');
+      var no = document.getElementById('analytics-no');
+      if (!bar || !yes || !no) return;
+      var stored = null;
+      try { stored = localStorage.getItem('analytics_consent'); } catch (e) {}
+      if (!stored) bar.hidden = false;
+      function choose(v) {
+        try { localStorage.setItem('analytics_consent', v); } catch (e) {}
+        if (v === 'yes') loadMetrika();
+        bar.hidden = true;
+      }
+      yes.addEventListener('click', function () { choose('yes'); });
+      no.addEventListener('click', function () { choose('no'); });
+    })();
+  </script>
+
   <script>
     (function () {
       var box = document.getElementById('consent-pd');
@@ -827,25 +860,37 @@
 
   <!-- Копирование номера телефона в один клик -->
 
-  <!-- Yandex.Metrika counter -->
+  <!-- Яндекс.Метрика: грузится только после согласия на аналитику -->
   <script type="text/javascript">
-    (function (m, e, t, r, i, k, a) {
+    window.__metrikaReady = false;
+
+    function loadMetrika() {
+      if (window.__metrikaReady) return;
+      window.__metrikaReady = true;
+      (function (m, e, t, r, i, k, a) {
       m[i] = m[i] || function () { (m[i].a = m[i].a || []).push(arguments) };
       m[i].l = 1 * new Date();
       for (var j = 0; j < document.scripts.length; j++) { if (document.scripts[j].src === r) { return; } }
       k = e.createElement(t), a = e.getElementsByTagName(t)[0], k.async = 1, k.src = r, a.parentNode.insertBefore(k, a)
-    })(window, document, 'script', 'https://mc.yandex.ru/metrika/tag.js?id=115059656', 'ym');
+      })(window, document, 'script', 'https://mc.yandex.ru/metrika/tag.js?id=115059656', 'ym');
+      ym(115059656, 'init', { ssr: true, webvisor: true, clickmap: true, referrer: document.referrer, url: location.href, accurateTrackBounce: true, trackLinks: true });
+    }
 
-    ym(115059656, 'init', { ssr: true, webvisor: true, clickmap: true, referrer: document.referrer, url: location.href, accurateTrackBounce: true, trackLinks: true });
+    try {
+      if (localStorage.getItem('analytics_consent') === 'yes') loadMetrika();
+    } catch (e) {}
   </script>
-  <noscript><div><img src="https://mc.yandex.ru/watch/115059656" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
-  <!-- /Yandex.Metrika counter -->
 
   <!-- Цели: клики по Telegram, WhatsApp и телефону -->
   <script>
     document.addEventListener('click', function (e) {
       var el = e.target.closest('[data-goal]');
-      if (!el || typeof ym !== 'function') return;
+      if (!el || !window.__metrikaReady || typeof ym !== 'function') return;
+      // не считаем цель, если переход заблокирован несогласием на обработку данных
+      if (el.hasAttribute('data-consent-required')) {
+        var box = document.getElementById('consent-pd');
+        if (box && !box.checked) return;
+      }
       ym(115059656, 'reachGoal', el.getAttribute('data-goal'));
     });
   </script>

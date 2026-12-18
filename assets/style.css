@@ -8,7 +8,7 @@
   --surface: #ffffff;
   --ink: #22282b;
   --ink-2: #5c666b;
-  --ink-3: #8a9297;
+  --ink-3: #6b7479;
   --line: #e7e3db;
   --accent: #41645a;
   --accent-dark: #2f4b43;
@@ -105,6 +105,13 @@ ul {
   outline: 3px solid var(--accent);
   outline-offset: 3px;
   border-radius: 4px;
+}
+
+/* На тёмных блоках тёмное кольцо не видно — там фокус белый. */
+.cta :focus-visible,
+.footer :focus-visible {
+  outline-color: #ffffff;
+  outline-offset: 3px;
 }
 
 /* --- Utils ---------------------------------------------------------------- */
@@ -290,6 +297,27 @@ ul {
   font-size: 0.9rem;
   color: var(--ink-2);
   text-decoration: none;
+  white-space: nowrap;
+}
+
+/* На узких ноутбуках пункты меню ещё видны — сжимаем, чтобы не было
+   горизонтальной прокрутки из-за широкого логотипа и кнопки записи. */
+@media (max-width: 1120px) {
+  .nav {
+    gap: 12px;
+  }
+
+  .nav a {
+    font-size: 0.84rem;
+  }
+
+  .header__inner {
+    gap: 14px;
+  }
+
+  .header__cta {
+    padding: 10px 14px;
+  }
 }
 
 .nav a:hover {
@@ -951,9 +979,14 @@ ul {
   }
 
   .hero__photo {
-    max-width: 420px;
+    max-width: 320px;
     margin-inline: auto;
-    order: -1;
+    order: 2;
+  }
+
+  /* На телефоне человек должен увидеть заголовок и кнопку, а не портрет. */
+  .hero {
+    padding-top: 20px;
   }
 
   .cta__actions {
@@ -1027,5 +1060,59 @@ ul {
     animation-duration: 0.001ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
+  }
+}
+
+/* --- Согласие на аналитику ------------------------------------------------ */
+.consent-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 60;
+  padding: 14px var(--gutter) 16px;
+  background: rgba(251, 250, 247, 0.97);
+  border-top: 1px solid var(--line);
+  box-shadow: 0 -12px 32px -24px rgba(34, 40, 43, 0.4);
+  backdrop-filter: blur(6px);
+}
+
+.consent-bar__inner {
+  max-width: var(--container);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.consent-bar__text {
+  margin: 0;
+  flex: 1 1 320px;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+.consent-bar__actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.consent-bar .btn {
+  padding: 10px 16px;
+  font-size: 0.88rem;
+}
+
+@media (max-width: 560px) {
+  .consent-bar__actions {
+    width: 100%;
+  }
+
+  .consent-bar__actions .btn {
+    flex: 1 1 auto;
+    text-align: center;
+    justify-content: center;
   }
 }
