@@ -281,11 +281,8 @@
             <a class="btn btn--ghost" href="https://t.me/psybrainroom" data-goal="channel" target="_blank" rel="noopener">
               Телеграм-канал
             </a>
+            <p class="consent-note" hidden>Нажимая на кнопку, Вы даёте согласие на обработку персональных данных и соглашаетесь с <a href="/privacy/">политикой конфиденциальности</a>.</p>
           </div>
-          <p class="hero__note">
-            Нажимая на кнопку, Вы даёте согласие на обработку персональных данных
-            и соглашаетесь с <a href="/privacy/">политикой конфиденциальности</a>.
-          </p>
           <ul class="hero__facts">
             <li>Дети 4–12 лет</li>
             <li>Индивидуальные занятия</li>
@@ -761,10 +758,6 @@
             </p>
           </div>
           <div class="cta__actions">
-            <label class="consent">
-              <input type="checkbox" id="consent-pd" class="consent__input">
-              <span>Согласен на обработку персональных данных и с <a href="/privacy/">политикой конфиденциальности</a></span>
-            </label>
             <a class="btn btn--light" href="https://t.me/ea_sobolev" data-goal="telegram" data-consent-required target="_blank" rel="noopener">
               Написать в Telegram
               <svg class="btn__arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -778,6 +771,7 @@
             <a class="btn btn--outline-light" href="https://t.me/psybrainroom" data-goal="channel" target="_blank" rel="noopener">
               Телеграм-канал
             </a>
+            <p class="consent-note" hidden>Нажимая на кнопку, Вы даёте согласие на обработку персональных данных и соглашаетесь с <a href="/privacy/">политикой конфиденциальности</a>.</p>
           </div>
         </div>
       </div>
@@ -828,32 +822,26 @@
 
   <script>
     (function () {
-      var box = document.getElementById('consent-pd');
-      if (!box) return;
-      var targets = document.querySelectorAll('[data-consent-required]');
-      var wrap = box.closest('.consent');
+      var links = document.querySelectorAll('[data-consent-required]');
+      var revealed = false;
 
-      function sync() {
-        for (var i = 0; i < targets.length; i++) {
-          targets[i].classList.toggle('is-locked', !box.checked);
-          targets[i].setAttribute('aria-disabled', box.checked ? 'false' : 'true');
-        }
+      function noteFor(el) {
+        var box = el.closest('.hero__actions') || el.closest('.cta__actions');
+        return box ? box.querySelector('.consent-note') : null;
       }
 
-      for (var i = 0; i < targets.length; i++) {
-        targets[i].addEventListener('click', function (e) {
-          if (box.checked) return;
+      for (var i = 0; i < links.length; i++) {
+        links[i].addEventListener('click', function (e) {
+          if (revealed) { this.dataset.consentOk = '1'; return; }
           e.preventDefault();
-          box.focus();
-          if (wrap) {
-            wrap.classList.add('is-attention');
-            setTimeout(function () { wrap.classList.remove('is-attention'); }, 1400);
+          revealed = true;
+          var note = noteFor(this);
+          if (note) {
+            note.hidden = false;
+            if (note.scrollIntoView) note.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
           }
         });
       }
-
-      box.addEventListener('change', sync);
-      sync();
     })();
   </script>
 
@@ -885,11 +873,8 @@
     document.addEventListener('click', function (e) {
       var el = e.target.closest('[data-goal]');
       if (!el || !window.__metrikaReady || typeof ym !== 'function') return;
-      // не считаем цель, если переход заблокирован несогласием на обработку данных
-      if (el.hasAttribute('data-consent-required')) {
-        var box = document.getElementById('consent-pd');
-        if (box && !box.checked) return;
-      }
+      // не считаем цель, пока согласие не подтверждено вторым кликом
+      if (el.hasAttribute('data-consent-required') && el.dataset.consentOk !== '1') return;
       ym(115059656, 'reachGoal', el.getAttribute('data-goal'));
     });
   </script>

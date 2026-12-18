@@ -879,34 +879,30 @@ ul {
   justify-items: stretch;
 }
 
-.consent {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  font-size: 0.83rem;
-  line-height: 1.45;
-  color: rgba(255, 255, 255, 0.8);
-  cursor: pointer;
-  margin-bottom: 4px;
+
+
+
+
+.consent-note {
+  margin: 10px 0 0;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--ink-2);
+  max-width: 46ch;
 }
 
-.consent a {
-  color: #fff;
+.consent-note a {
+  color: var(--ink-2);
   text-decoration: underline;
   text-underline-offset: 2px;
 }
 
-.consent__input {
-  flex: none;
-  width: 16px;
-  height: 16px;
-  margin: 2px 0 0;
-  accent-color: #fff;
-  cursor: pointer;
+.cta__actions .consent-note {
+  color: rgba(255, 255, 255, 0.82);
 }
 
-.consent.is-attention span {
-  color: #ffd9c2;
+.cta__actions .consent-note a {
+  color: #fff;
 }
 
 .btn.is-locked {
