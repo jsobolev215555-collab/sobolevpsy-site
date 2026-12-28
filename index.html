@@ -773,16 +773,17 @@
   </footer>
 
   <!-- Согласие на обработку персональных данных перед отправкой -->
-  <!-- Согласие на аналитику: счётчик не грузится до решения -->
+  <!-- Статистика грузится всегда, Вебвизор — только с согласия -->
   <div class="consent-bar" id="analytics-bar" hidden>
     <div class="consent-bar__inner">
       <p class="consent-bar__text">
-        Аналитика показывает, какие разделы читают. Без вашего согласия счётчик не загружается.
+        Обезличенная статистика посещений работает всегда. Запись действий на странице
+        («Вебвизор») включаем только с вашего согласия.
         Подробнее — в <a href="/privacy/">политике конфиденциальности</a>.
       </p>
       <div class="consent-bar__actions">
-        <button type="button" class="btn btn--primary" id="analytics-yes">Принять</button>
-        <button type="button" class="btn btn--ghost" id="analytics-no">Только необходимое</button>
+        <button type="button" class="btn btn--primary" id="analytics-yes">Разрешить запись</button>
+        <button type="button" class="btn btn--ghost" id="analytics-no">Только статистика</button>
       </div>
     </div>
   </div>
@@ -798,7 +799,7 @@
       if (!stored) bar.hidden = false;
       function choose(v) {
         try { localStorage.setItem('analytics_consent', v); } catch (e) {}
-        if (v === 'yes') loadMetrika();
+        if (v === 'yes') enableWebvisor();
         bar.hidden = true;
       }
       yes.addEventListener('click', function () { choose('yes'); });
@@ -833,25 +834,38 @@
 
   <!-- Копирование номера телефона в один клик -->
 
-  <!-- Яндекс.Метрика: грузится только после согласия на аналитику -->
+  <!-- Яндекс.Метрика: обезличенная статистика сразу, Вебвизор — по согласию -->
   <script type="text/javascript">
     window.__metrikaReady = false;
+    window.__webvisorOn = false;
+
+    function metrikaConsent() {
+      try { return localStorage.getItem('analytics_consent') === 'yes'; } catch (e) { return false; }
+    }
 
     function loadMetrika() {
       if (window.__metrikaReady) return;
       window.__metrikaReady = true;
+      var deep = metrikaConsent();
+      window.__webvisorOn = deep;
       (function (m, e, t, r, i, k, a) {
       m[i] = m[i] || function () { (m[i].a = m[i].a || []).push(arguments) };
       m[i].l = 1 * new Date();
       for (var j = 0; j < document.scripts.length; j++) { if (document.scripts[j].src === r) { return; } }
       k = e.createElement(t), a = e.getElementsByTagName(t)[0], k.async = 1, k.src = r, a.parentNode.insertBefore(k, a)
       })(window, document, 'script', 'https://mc.yandex.ru/metrika/tag.js?id=115059656', 'ym');
-      ym(115059656, 'init', { ssr: true, webvisor: true, clickmap: true, referrer: document.referrer, url: location.href, accurateTrackBounce: true, trackLinks: true });
+      ym(115059656, 'init', { ssr: true, webvisor: deep, clickmap: deep, referrer: document.referrer, url: location.href, accurateTrackBounce: true, trackLinks: true });
     }
 
-    try {
-      if (localStorage.getItem('analytics_consent') === 'yes') loadMetrika();
-    } catch (e) {}
+    function enableWebvisor() {
+      if (window.__webvisorOn) return;
+      window.__webvisorOn = true;
+      if (typeof ym === 'function') {
+        ym(115059656, 'init', { ssr: true, webvisor: true, clickmap: true, referrer: document.referrer, url: location.href, accurateTrackBounce: true, trackLinks: true });
+      }
+    }
+
+    loadMetrika();
   </script>
 
   <!-- Цели: клики по Telegram, WhatsApp и телефону -->
