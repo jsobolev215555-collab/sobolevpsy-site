@@ -557,6 +557,17 @@ ul {
   margin: 0;
 }
 
+.review--shot {
+  padding: 0;
+  overflow: hidden;
+}
+
+.review--shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
 .review--invite h3 {
   margin-top: 0;
 }
