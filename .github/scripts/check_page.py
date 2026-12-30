@@ -16,7 +16,7 @@ URL = "https://sobolevpsy.ru/"
 METRIKA_ID = "115059656"
 YANDEX_VERIFICATION = "c66c90a2e1099d0c"
 PHONE_MARKER = "+7 995"
-EXPECTED_FAQ = 11
+EXPECTED_FAQ = 12
 
 problems = []
 
