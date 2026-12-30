@@ -17,6 +17,8 @@ METRIKA_ID = "115059656"
 YANDEX_VERIFICATION = "c66c90a2e1099d0c"
 PHONE_MARKER = "+7 995"
 EXPECTED_FAQ = 12
+# Термины, которых на сайте быть не должно (не работаем с этими детьми)
+FORBIDDEN_TERMS = ("РАС", "аутистического спектра")
 
 problems = []
 
@@ -79,6 +81,11 @@ def main():
         fail("нет мета-тега подтверждения Яндекса")
     if "google-site-verification" not in html:
         fail("нет мета-тега подтверждения Google")
+
+    # Запрещённые термины
+    for term in FORBIDDEN_TERMS:
+        if term in html:
+            fail(f"на странице есть термин «{term}» — он не должен упоминаться")
 
     # Телефон не должен светиться в видимом тексте
     if PHONE_MARKER in html:
