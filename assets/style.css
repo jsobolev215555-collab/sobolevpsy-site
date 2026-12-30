@@ -531,6 +531,36 @@ ul {
   box-shadow: var(--shadow);
 }
 
+.reviews__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+.review {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: clamp(24px, 3vw, 32px);
+  box-shadow: var(--shadow);
+}
+
+.review__text {
+  color: var(--ink-2);
+  font-size: 0.98rem;
+  margin: 0 0 14px;
+}
+
+.review__meta {
+  color: var(--ink-3);
+  font-size: 0.82rem;
+  margin: 0;
+}
+
+.review--invite h3 {
+  margin-top: 0;
+}
+
 .card__lead {
   color: var(--ink-2);
   font-size: 0.98rem;
