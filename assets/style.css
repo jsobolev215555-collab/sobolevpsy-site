@@ -533,8 +533,9 @@ ul {
 
 .reviews__grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 20px;
+  grid-template-columns: repeat(auto-fill, minmax(272px, 1fr));
+  gap: 18px;
+  align-items: start;
 }
 
 .review {
@@ -562,10 +563,16 @@ ul {
   overflow: hidden;
 }
 
+.review--shot a {
+  display: block;
+  line-height: 0;
+}
+
 .review--shot img {
   display: block;
   width: 100%;
   height: auto;
+  cursor: zoom-in;
 }
 
 .review--invite h3 {
