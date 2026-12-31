@@ -105,8 +105,10 @@ def main():
             if expected not in types:
                 fail(f"в JSON-LD нет {expected}")
 
-    # Ассеты
-    for asset in sorted(set(re.findall(r'href="((?:\./)?assets/[^"]+)"', html))):
+    # Ассеты (комментарии не считаем: в них могут быть шаблоны)
+    visible = re.sub(r"<!--.*?-->", "", html, flags=re.S)
+    assets = set(re.findall(r'(?:href|src)="((?:\./)?assets/[^"]+)"', visible))
+    for asset in sorted(assets):
         code, _ = fetch(URL + asset.lstrip("./"), method="HEAD")
         if code != 200:
             fail(f"ассет {asset} вернул {code}")
